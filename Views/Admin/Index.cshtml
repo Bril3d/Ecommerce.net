@@ -1,0 +1,125 @@
+@model Ecommerce.Controllers.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard - EcoStore";
+}
+
+<div class="container mx-auto px-6 py-12 max-w-7xl animate-fade-in">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+        <div>
+            <h1 class="text-4xl font-black text-gray-900 dark:text-white tracking-tight">System Overview</h1>
+            <p class="text-gray-500 dark:text-gray-400 mt-2">Welcome back. Here's what's happening today.</p>
+        </div>
+        <div class="flex items-center gap-4">
+            <a asp-action="Products" class="btn-secondary dark:bg-gray-800 dark:text-white dark:border-gray-700 dark:hover:bg-gray-700">Manage Products</a>
+            <button class="btn-primary bg-purple-600 hover:bg-purple-700 shadow-purple-200 dark:shadow-none border-none">
+                Export Data
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-16 animate-fade-in-up">
+        <div class="card-modern p-8 border-l-4 border-l-purple-500 dark:bg-gray-900 dark:border-gray-800">
+            <span class="text-xs font-black text-gray-400 uppercase tracking-widest mb-2 block">Total Revenue</span>
+            <p class="text-3xl font-black text-gray-900 dark:text-white">$@Model.TotalSales.ToString("N2")</p>
+            <span class="text-xs font-bold text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 px-2 py-0.5 rounded-full mt-4 inline-block">+12.5% this month</span>
+        </div>
+
+        <div class="card-modern p-8 border-l-4 border-l-violet-500 dark:bg-gray-900 dark:border-gray-800">
+            <div class="flex justify-between items-start">
+                <div>
+                    <span class="text-xs font-black text-gray-400 uppercase tracking-widest mb-2 block">Active Orders</span>
+                    <p class="text-3xl font-black text-gray-900 dark:text-white">@Model.OrderCount</p>
+                </div>
+                <a asp-action="Orders" class="p-2 bg-violet-50 text-violet-600 dark:bg-violet-900/30 dark:text-violet-400 rounded-lg hover:bg-violet-100 dark:hover:bg-violet-900/50 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="card-modern p-8 border-l-4 border-l-fuchsia-500 dark:bg-gray-900 dark:border-gray-800">
+            <div class="flex justify-between items-start">
+                <div>
+                    <span class="text-xs font-black text-gray-400 uppercase tracking-widest mb-2 block">Customers</span>
+                    <p class="text-3xl font-black text-gray-900 dark:text-white">@Model.UserCount</p>
+                </div>
+                <a asp-action="Users" class="p-2 bg-fuchsia-50 text-fuchsia-600 dark:bg-fuchsia-900/30 dark:text-fuchsia-400 rounded-lg hover:bg-fuchsia-100 dark:hover:bg-fuchsia-900/50 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="card-modern p-8 border-l-4 border-l-pink-500 dark:bg-gray-900 dark:border-gray-800">
+            <div class="flex justify-between items-start">
+                <div>
+                    <span class="text-xs font-black text-gray-400 uppercase tracking-widest mb-2 block">Inventory</span>
+                    <p class="text-3xl font-black text-gray-900 dark:text-white">@Model.ProductCount</p>
+                </div>
+                <a asp-action="Products" class="p-2 bg-pink-50 text-pink-600 dark:bg-pink-900/30 dark:text-pink-400 rounded-lg hover:bg-pink-100 dark:hover:bg-pink-900/50 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div class="lg:col-span-2">
+            <div class="flex items-center justify-between mb-8">
+                <h3 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">Recent Orders</h3>
+                <a asp-action="Orders" class="text-sm font-bold text-purple-600 dark:text-purple-400 hover:underline">View All</a>
+            </div>
+            <div class="card-modern overflow-hidden dark:bg-gray-900 dark:border-gray-800">
+                <table class="w-full text-left">
+                    <tbody class="divide-y divide-gray-50 dark:divide-gray-800">
+                        @foreach (var order in Model.RecentOrders)
+                        {
+                            <tr class="hover:bg-gray-50/50 dark:hover:bg-gray-800/50 transition-colors group">
+                                <td class="px-8 py-6">
+                                    <span class="font-mono text-xs text-gray-400">#@order.Id</span>
+                                </td>
+                                <td class="px-8 py-6">
+                                    <div class="font-bold text-gray-900 dark:text-white">@order.CustomerName</div>
+                                    <div class="text-xs text-gray-400">@order.OrderDate.ToString("MMM dd")</div>
+                                </td>
+                                <td class="px-8 py-6 font-black text-gray-900 dark:text-white text-right">
+                                    $@order.TotalAmount
+                                </td>
+                                <td class="px-8 py-6 text-right">
+                                    <a asp-action="OrderDetails" asp-route-id="@order.Id" class="text-xs font-black uppercase tracking-widest text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300">Details</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lg:col-span-1">
+            <h3 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight mb-8">Quick Actions</h3>
+            <div class="grid grid-cols-1 gap-4">
+                <a asp-action="CreateProduct" class="p-6 bg-purple-600 text-white rounded-2xl shadow-lg shadow-purple-200 dark:shadow-none flex items-center justify-between group hover:bg-purple-700 transition-all">
+                    <span class="font-bold">Add New Product</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                </a>
+                <a asp-action="Users" class="p-6 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl shadow-sm flex items-center justify-between group hover:border-purple-100 dark:hover:border-purple-900 transition-all">
+                    <span class="font-bold text-gray-900 dark:text-white">Manage Users</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-400 group-hover:text-purple-600 dark:group-hover:text-purple-400 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

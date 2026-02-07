@@ -1,0 +1,129 @@
+@model IEnumerable<Ecommerce.Models.Order>
+@{
+    ViewData["Title"] = "Manage Orders";
+}
+
+<div class="container mx-auto px-6 py-12 max-w-7xl animate-fade-in">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+        <div>
+            <h1 class="text-4xl font-black text-gray-900 tracking-tight">Orders</h1>
+            <p class="text-gray-500 mt-2">Track and manage customer orders.</p>
+        </div>
+        <div>
+            <span class="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-xl font-bold text-sm">
+                @Model.Count() Orders
+            </span>
+        </div>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 mb-8 animate-fade-in">
+        <form asp-action="Orders" method="get" class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+            <div class="col-span-1 md:col-span-2">
+                <label for="searchString" class="block text-sm font-bold text-gray-700 mb-1">Search Orders</label>
+                <div class="relative">
+                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="pl-10 block w-full rounded-xl border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" placeholder="Order ID or Customer Name...">
+                </div>
+            </div>
+            <div>
+                 <label for="status" class="block text-sm font-bold text-gray-700 mb-1">Status</label>
+                 <select name="status" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                    <!option value="All" @(ViewData["StatusFilter"]?.ToString() == "All" ? "selected" : "")>All Statuses</!option>
+                    <!option value="Pending" @(ViewData["StatusFilter"]?.ToString() == "Pending" ? "selected" : "")>Pending</!option>
+                    <!option value="Processing" @(ViewData["StatusFilter"]?.ToString() == "Processing" ? "selected" : "")>Processing</!option>
+                    <!option value="Shipped" @(ViewData["StatusFilter"]?.ToString() == "Shipped" ? "selected" : "")>Shipped</!option>
+                    <!option value="Delivered" @(ViewData["StatusFilter"]?.ToString() == "Delivered" ? "selected" : "")>Delivered</!option>
+                    <!option value="Cancelled" @(ViewData["StatusFilter"]?.ToString() == "Cancelled" ? "selected" : "")>Cancelled</!option>
+                </select>
+            </div>
+             <div>
+                <label for="startDate" class="block text-sm font-bold text-gray-700 mb-1">Start Date</label>
+                <input type="date" name="startDate" value="@ViewData["StartDate"]" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+            </div>
+            <div class="flex gap-2">
+                <div class="flex-grow">
+                    <label for="endDate" class="block text-sm font-bold text-gray-700 mb-1">End Date</label>
+                    <input type="date" name="endDate" value="@ViewData["EndDate"]" class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                </div>
+                <button type="submit" class="px-4 py-2 bg-gray-900 text-white rounded-xl hover:bg-gray-800 transition-colors self-end h-[38px] flex items-center justify-center">
+                    Filter
+                </button>
+                 <a asp-action="Orders" class="px-4 py-2 bg-gray-100 text-gray-600 rounded-xl hover:bg-gray-200 transition-colors self-end h-[38px] flex items-center justify-center">
+                    Clear
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <div class="card-modern shadow-xl overflow-hidden animate-fade-in-up">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="bg-gray-50 border-b border-gray-100">
+                        <th class="px-8 py-5 text-xs font-bold text-gray-400 uppercase tracking-widest">Order ID</th>
+                        <th class="px-8 py-5 text-xs font-bold text-gray-400 uppercase tracking-widest">Date</th>
+                        <th class="px-8 py-5 text-xs font-bold text-gray-400 uppercase tracking-widest">Customer</th>
+                         <th class="px-8 py-5 text-xs font-bold text-gray-400 uppercase tracking-widest">Total</th>
+                        <th class="px-8 py-5 text-xs font-bold text-gray-400 uppercase tracking-widest text-center">Status</th>
+                        <th class="px-8 py-5 text-xs font-bold text-gray-400 uppercase tracking-widest text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-50">
+                    @foreach (var item in Model)
+                    {
+                        <tr class="hover:bg-gray-50/50 transition-colors">
+                            <td class="px-8 py-6 font-bold text-gray-900">
+                                #@item.Id
+                            </td>
+                            <td class="px-8 py-6 text-gray-600">
+                                @item.OrderDate.ToString("MMM dd, yyyy")
+                                <span class="block text-xs text-gray-400">@item.OrderDate.ToString("h:mm tt")</span>
+                            </td>
+                            <td class="px-8 py-6 font-medium text-gray-900">
+                                @item.CustomerName
+                            </td>
+                            <td class="px-8 py-6 font-bold text-gray-900">
+                                $@item.TotalAmount
+                            </td>
+                            <td class="px-8 py-6 text-center">
+                                @{
+                                    var statusColor = "bg-gray-100 text-gray-800";
+                                    if (item.Status == "Pending") statusColor = "bg-amber-50 text-amber-700";
+                                    if (item.Status == "Processing") statusColor = "bg-blue-50 text-blue-700";
+                                    if (item.Status == "Shipped") statusColor = "bg-indigo-50 text-indigo-700";
+                                    if (item.Status == "Delivered") statusColor = "bg-emerald-50 text-emerald-700";
+                                    if (item.Status == "Cancelled") statusColor = "bg-rose-50 text-rose-700";
+                                }
+                                <span class="px-3 py-1 inline-flex text-[10px] uppercase tracking-widest font-black rounded-full @statusColor">
+                                    @item.Status
+                                </span>
+                            </td>
+                            <td class="px-8 py-6 text-right">
+                                <div class="flex items-center justify-end gap-2">
+                                    <a asp-action="OrderDetails" asp-route-id="@item.Id" class="text-indigo-600 hover:text-indigo-900 text-sm font-bold hover:underline">
+                                        View Details
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (!Model.Any())
+        {
+            <div class="p-12 text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gray-100 mb-4">
+                    <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900">No orders found</h3>
+                <p class="text-gray-500 mt-1">Try adjusting your search or filters.</p>
+            </div>
+        }
+    </div>
+</div>

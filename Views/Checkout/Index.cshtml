@@ -1,0 +1,101 @@
+@model IEnumerable<Ecommerce.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Secure Checkout";
+    var totalAmount = Model.Sum(item => (item.Product?.Price ?? 0) * item.Quantity);
+}
+
+<div class="container mx-auto px-6 py-12 max-w-7xl animate-fade-in">
+    <div class="mb-12">
+        <h1 class="text-4xl font-black text-gray-900 tracking-tight">Checkout</h1>
+        <p class="text-gray-500 mt-2">Almost there! Complete your order below.</p>
+    </div>
+
+    <form asp-action="ProcessCheckout" method="post" class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <!-- Shipping & Payment Info -->
+        <div class="lg:col-span-2 space-y-8">
+            <div class="card-modern p-10">
+                <h2 class="text-2xl font-black text-gray-900 mb-8 pb-4 border-b border-gray-50 flex items-center gap-4">
+                    <span class="w-10 h-10 bg-indigo-600 text-white rounded-xl flex items-center justify-center text-lg">1</span>
+                    Shipping Destination
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-2 md:col-span-2">
+                        <label class="block text-xs font-black text-gray-400 uppercase tracking-widest pl-1">Full Name</label>
+                        <input name="CustomerName" class="input-modern" placeholder="Recipient name" required />
+                    </div>
+                    <div class="space-y-2 md:col-span-2">
+                        <label class="block text-xs font-black text-gray-400 uppercase tracking-widest pl-1">Full Address</label>
+                        <textarea name="Address" rows="3" class="input-modern py-4" placeholder="Street, City, State, ZIP" required></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-modern p-10 opacity-75 grayscale hover:grayscale-0 transition-all duration-500">
+                <h2 class="text-2xl font-black text-gray-900 mb-8 pb-4 border-b border-gray-50 flex items-center gap-4">
+                    <span class="w-10 h-10 bg-gray-200 text-gray-500 rounded-xl flex items-center justify-center text-lg group-hover:bg-indigo-600 group-hover:text-white transition-colors">2</span>
+                    Payment Method
+                </h2>
+                <div class="p-6 bg-gray-50 rounded-2xl border-2 border-indigo-100 border-dashed text-center">
+                    <p class="text-gray-500 font-medium">Demo Mode: No payment session required.</p>
+                    <p class="text-[10px] text-gray-400 uppercase tracking-widest mt-2 font-bold">Standard Delivery Secured</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Summary -->
+        <div class="lg:col-span-1">
+            <div class="sticky top-24 space-y-8 animate-fade-in-up stagger-1">
+                <div class="card-modern p-8 bg-gray-900 text-white border-none shadow-2xl shadow-indigo-100">
+                    <h3 class="text-xl font-bold mb-8 text-indigo-300">Order Summary</h3>
+                    
+                    <div class="space-y-4 mb-8">
+                        @foreach (var item in Model)
+                        {
+                            <div class="flex justify-between items-center py-2 text-sm border-b border-white/5">
+                                <div class="flex-grow">
+                                    <span class="font-bold text-black">@item.Product?.Name</span>
+                                    <span class="text-black ml-2">x @item.Quantity</span>
+                                </div>
+                                <span class="font-mono text-black font-bold">$@((item.Product?.Price ?? 0) * item.Quantity)</span>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="space-y-4 pt-4">
+                        <div class="flex justify-between text-gray-400 font-medium">
+                            <span>Subtotal</span>
+                            <span>$@totalAmount</span>
+                        </div>
+                        <div class="flex justify-between text-gray-400 font-medium pb-4 border-b border-white/10">
+                            <span>Shipping</span>
+                            <span class="text-emerald-400 font-bold">FREE</span>
+                        </div>
+                        <div class="flex justify-between text-2xl font-black pt-4">
+                            <span>Total</span>
+                            <span class="text-indigo-400">$@totalAmount</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full mt-10 py-5 bg-white text-indigo-900 hover:bg-indigo-50 border-none text-base">
+                        Complete Purchase
+                    </button>
+                    
+                    <div class="mt-8 flex items-center justify-center gap-2 text-[10px] uppercase tracking-widest text-white/30 font-black">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+                        </svg>
+                        SSL Secure Transaction
+                    </div>
+                </div>
+
+                <a asp-controller="Cart" asp-action="Index" class="flex items-center justify-center gap-2 text-sm font-bold text-gray-400 hover:text-indigo-600 transition group p-4 border-2 border-gray-50 rounded-2xl border-dashed hover:border-indigo-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Modify Cart Items
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
